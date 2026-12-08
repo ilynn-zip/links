@@ -1,0 +1,428 @@
+/* ============================================================
+   Design tokens
+   ============================================================ */
+:root {
+    /* Colors */
+    --bg: #1B1D23;
+    --bg-soft: #22252c;
+    --text: #EFEAE0;
+    --muted: #8e8880;
+    --accent: #FFB84C;
+    --accent-hover: #ffc46b;
+    --accent-soft: rgba(255, 184, 76, 0.10);
+    --border: #2e3138;
+    --border-strong: #3d414a;
+
+    /* Typography */
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Fraunces', Georgia, serif;
+    --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+/* ============================================================
+     Base
+     ============================================================ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    justify-content: center;
+    padding: 60px 24px;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ============================================================
+     Profile
+     ============================================================ */
+.avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 24px;
+    background: var(--bg-soft);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--accent);
+}
+
+h1 {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    text-align: center;
+}
+
+.bio {
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.55;
+    margin-top: 10px;
+    max-width: 320px;
+}
+
+/* ============================================================
+     Share button
+     ============================================================ */
+.share {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 8px 14px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    border-radius: 999px;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: color .2s, border-color .2s, background .2s, transform .2s;
+}
+
+.share:hover {
+    color: var(--text);
+    border-color: var(--text);
+}
+
+.share:active {
+    transform: scale(.97);
+}
+
+.share:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.share i {
+    font-size: 0.75rem;
+    transition: transform .2s;
+}
+
+.share:hover i {
+    transform: translateY(-1px);
+}
+
+.share.copied {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.share.copied i {
+    color: var(--accent);
+}
+
+/* ============================================================
+     Divider
+     ============================================================ */
+.divider {
+    width: 28px;
+    height: 2px;
+    background: var(--accent);
+    margin: 32px 0 4px;
+    border-radius: 2px;
+}
+
+/* ============================================================
+     Links list
+     ============================================================ */
+.links {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-top: 4px;
+}
+
+.link {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    position: relative;
+    transition: padding-left .3s cubic-bezier(.2, .7, .3, 1);
+}
+
+.link:last-child {
+    border-bottom: 1px solid var(--border);
+}
+
+.link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 2px;
+    height: 26px;
+    background: var(--accent);
+    border-radius: 2px;
+    transform: translateY(-50%) scaleY(0);
+    transition: transform .3s cubic-bezier(.2, .7, .3, 1);
+}
+
+.link:hover,
+.link:focus-visible {
+    padding-left: 14px;
+    outline: none;
+}
+
+.link:hover::before,
+.link:focus-visible::before {
+    transform: translateY(-50%) scaleY(1);
+}
+
+.num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    min-width: 18px;
+    transition: color .3s;
+}
+
+.link:hover .num,
+.link:focus-visible .num {
+    color: var(--accent);
+}
+
+.text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.35;
+}
+
+.arrow {
+    font-size: 0.95rem;
+    color: var(--muted);
+    transition: color .3s, transform .3s;
+}
+
+.link:hover .arrow,
+.link:focus-visible .arrow {
+    color: var(--accent);
+    transform: translate(3px, -3px);
+}
+
+/* ============================================================
+     Socials
+     ============================================================ */
+.socials {
+    display: flex;
+    gap: 4px;
+    margin-top: 40px;
+}
+
+.socials a {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--muted);
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: color .2s, background .2s;
+}
+
+.socials a:hover,
+.socials a:focus-visible {
+    color: var(--accent);
+    background: var(--accent-soft);
+    outline: none;
+}
+
+/* ============================================================
+     Footer
+     ============================================================ */
+footer {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 36px;
+    letter-spacing: 0.02em;
+}
+
+/* ============================================================
+     Error state
+     ============================================================ */
+.error {
+    padding: 20px;
+    border: 1px dashed var(--border-strong);
+    border-radius: 12px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.55;
+}
+
+.error code {
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+/* ============================================================
+     Entry animation
+     ============================================================ */
+.fade {
+    opacity: 0;
+    transform: translateY(8px);
+    animation: fadeUp .6s cubic-bezier(.2, .7, .3, 1) forwards;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.d1 {
+    animation-delay: .05s;
+}
+
+.d2 {
+    animation-delay: .12s;
+}
+
+.d3 {
+    animation-delay: .18s;
+}
+
+.d4 {
+    animation-delay: .24s;
+}
+
+.d5 {
+    animation-delay: .30s;
+}
+
+.link:nth-child(1) {
+    animation-delay: .34s;
+}
+
+.link:nth-child(2) {
+    animation-delay: .40s;
+}
+
+.link:nth-child(3) {
+    animation-delay: .46s;
+}
+
+.link:nth-child(4) {
+    animation-delay: .52s;
+}
+
+.link:nth-child(5) {
+    animation-delay: .58s;
+}
+
+.link:nth-child(6) {
+    animation-delay: .64s;
+}
+
+.link:nth-child(7) {
+    animation-delay: .70s;
+}
+
+.link:nth-child(8) {
+    animation-delay: .76s;
+}
+
+/* ============================================================
+     Toast (auto-refresh notification)
+     ============================================================ */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 8px 14px;
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity .3s, transform .3s;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================================
+     Responsive
+     ============================================================ */
+@media (max-width: 420px) {
+    body {
+        padding: 40px 20px;
+    }
+
+    h1 {
+        font-size: 1.75rem;
+    }
+}
+
+/* ============================================================
+     Reduced motion
+     ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+
+    .fade,
+    .link {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
