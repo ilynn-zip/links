@@ -1,0 +1,42 @@
+{
+  "profile": {
+    "name": "Ilynn's Links",
+    "bio": "here's some silly stuff",
+    "avatar": "https://avatars.githubusercontent.com/u/91129375?v=4"
+  },
+  "links": [
+    {
+      "title": "Ilynn. Me. Dev.",
+      "description": "main stuff",
+      "url": "https://ilynn-zip.github.io/"
+    },
+    {
+      "title": "Time Balnce",
+      "description": "life is short",
+      "url": "https://ilynn-zip.github.io/time-balance"
+    },
+    {
+      "title": "Time tracker",
+      "description": "stopwatch timer",
+      "url": "https://ilynn-zip.github.io/time-tracker"
+    },
+    {
+      "title": "Wishlist",
+      "description": "for your wishes",
+      "url": "https://ilynn-zip.github.io/wishlist"
+    },
+    {
+      "title": "Random stuff",
+      "description": "coin, wheel, magic ball",
+      "url": "https://ilynn-zip.github.io/wishlist"
+    }
+  ],
+  "socials": [
+    {
+      "icon": "fab fa-github",
+      "url": "https://github.com/ilynn-zip",
+      "label": "Ilynn's GitHub"
+    }
+  ],
+  "footer": "Ilynn"
+}
